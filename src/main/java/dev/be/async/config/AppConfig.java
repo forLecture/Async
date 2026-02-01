@@ -1,0 +1,25 @@
+package dev.be.async.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+
+@Configuration
+public class AppConfig {
+
+    @Bean(name = "defaultTaskExecutor", destroyMethod = "shutdown")
+    public ThreadPoolTaskExecutor defaultTaskExecutor() {
+        final ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(200);
+        executor.setMaxPoolSize(200);
+        return executor;
+    }
+
+    @Bean(name = "messagingTaskExecutor", destroyMethod = "shutdown")
+    public ThreadPoolTaskExecutor messagingTaskExecutor() {
+        final ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(200);
+        executor.setMaxPoolSize(200);
+        return executor;
+    }
+}

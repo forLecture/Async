@@ -1,0 +1,8 @@
+###
+GET http://localhost:8080/1
+
+### Fail Request 2
+GET http://localhost:8080/2
+
+### Fail Request 3
+GET http://localhost:8080/3
